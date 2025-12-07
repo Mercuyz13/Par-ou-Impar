@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Par ou Ímpar</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body id="corpo">
+    <div id="main-container">
+        <h1>Par ou Ímpar</h1>
+        <div id="buttons">
+            <select name="options" id="options">
+                <option value="Par">Par</option>
+                <option value="Impar">Ímpar</option>
+            </select>
+            <input type="number" id="number" placeholder="Escolhe um número inteiro">
+            <input type="button" value="Jogar" onclick="play()">
+        </div>
+        <div id="infos">
+            <p id="you"></p>
+            <p id="pc"></p>
+        </div>
+        <div id="Wtelmo">
+            <p id="resultado"></p>
+            <p id="state"></p>
+        </div>
+    </div>
+    <script>
+        function play() {
+            const yourNumber = parseInt(document.getElementById("number").value)
+            const pcNumber = parseInt(Math.random()*10)
+            let resultado = ""
+            const result = document.getElementById("resultado")
+            const options = document.getElementById("options")
+            const corpo = document.getElementById("corpo")
+
+            if(isNaN(yourNumber)) {
+                result.innerHTML = "Digite um valor válido"
+                return
+            } else {
+                document.getElementById("you").innerHTML = `Número escolhido: ${yourNumber}`
+                document.getElementById("pc").innerHTML = `Número do PC: ${pcNumber}`
+                resultado = yourNumber + pcNumber
+                result.innerHTML = `Resultado: ${resultado}` 
+                if(resultado % 2 == 0 && options.value == "Par") {
+                    document.getElementById("state").innerHTML = "Ganhaste! 😎"
+                    document.getElementById("state").style.color = "#27ff00"
+                    corpo.style.backgroundColor = "#00d8ff"
+                } else if(resultado % 2 != 0 && options.value == "Par") {
+                    document.getElementById("state").innerHTML = "Perdeste! 😭"
+                    document.getElementById("state").style.color = "#ff0000"
+                    corpo.style.backgroundColor = "#ff6d00"
+                } else if(resultado % 2 == 0 && options.value == "Impar") {
+                    document.getElementById("state").innerHTML = "Perdeste! 😭"
+                    document.getElementById("state").style.color = "#ff0000"
+                    corpo.style.backgroundColor = "#00d8ff"
+                } else if(resultado % 2 != 0 && options.value == "Impar") {
+                    document.getElementById("state").innerHTML = "Ganhaste! 😎"
+                    document.getElementById("state").style.color = "#27ff00"
+                    corpo.style.backgroundColor = "#ff6d00"
+                }
+            }
+        }
+    </script>
+</body>
+</html>
